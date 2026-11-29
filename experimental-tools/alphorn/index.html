@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-vfq5kCeTFa1BAiLhVNEaeoJls2zWsAsUWU8u5Ggz5mA='; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alphorn · Performance Mirror</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-38xUSuoEpE2854RvZhtFRHP0TpS+U21HJDu4RNGCiPo='; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Alphorn · Performance Mirror</title>
 <style>
 :root{color-scheme:dark;--bg:#101621;--panel:#182332;--ink:#f7f9fc;--muted:#b9c7d9;--line:#3d4e64;--horn:#ffc56a;--voice:#69dbb7;--piano:#a4aab4}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.48 system-ui,sans-serif;padding:clamp(14px,3vw,40px)}main{max-width:1190px;margin:auto}h1{font-size:clamp(38px,6vw,68px);letter-spacing:-.06em;line-height:1;margin:8px 0}h2{font-size:1.15rem}.brand{color:#acd5ff;letter-spacing:.12em;font-size:.82rem;text-transform:uppercase}.sub,.help,footer{color:var(--muted)}section{border:1px solid var(--line);background:var(--panel);padding:clamp(12px,2vw,22px);border-radius:18px;margin-top:18px}audio{display:block;width:100%;margin:0 0 10px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}button{min-height:44px;border-radius:9px;background:#222f40;color:var(--ink);padding:6px 12px;font:inherit;cursor:pointer;border:1px solid #647997}button:hover,button:focus-visible{background:#345278}button[aria-pressed=true]{border-color:#adccf1;background:#273d56}button[aria-pressed=false][data-layer]{opacity:.58}.swatch{display:inline-block;width:1.25rem;margin:0 6px 2px 0;border-top:3px solid var(--c);vertical-align:middle}.voice-swatch{border-top-style:dashed}.piano-swatch{border-top-width:6px}.readout{display:flex;justify-content:space-between;flex-wrap:wrap;color:#dfeaff;min-height:26px;font-variant-numeric:tabular-nums;margin-top:12px}#notes{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);min-height:25px;margin:5px 0 0}.instrument.horn{color:var(--horn)}.instrument.voice{color:var(--voice)}.instrument.piano{color:#d1d5de}.plot,.mini{display:block;width:100%;background:#111b29;border-radius:9px;cursor:crosshair;touch-action:manipulation}.plot{height:clamp(215px,37vh,365px)}.mini{height:60px;margin-top:8px}.help,footer{font-size:.91rem}.help{margin-bottom:0}footer{margin-top:16px}summary{cursor:pointer;font-weight:600}a{color:#b8daff}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:2px}@media(max-width:550px){body{padding:12px}.plot{height:258px}.row button{font-size:.88rem}.help{font-size:.87rem}}
@@ -332,7 +332,7 @@ const mel = (() => {
  const option=(sel,val,title)=>{const o=document.createElement('option');o.value=String(val);o.textContent=title;sel.append(o);};
  for(let i=0;i<MD.phrases.length;i++){const f=MD.phrases[i];option(phrase,i,'mm. '+f.start+'–'+f.end+' · '+f.title);}
  function activeParts(){return part.value==='both'?['horn','voice']:[part.value];}
- function bounds(){const f=ph();return [Math.max(0,D.measures[f.start-1][3]-.04),f.end===121?len:D.measures[f.end-1][4]];}
+ function bounds(){const f=ph();return [Math.max(0,D.measures[f.start-1][3]),f.end===121?len:D.measures[f.end-1][4]];}
  function timeToScore(t){
   const m=D.measures.find(m=>t>=m[3]&&t<m[4]);if(!m)return t<D.measures[0][3]?1:122;
   return m[0]+(t-m[3])/Math.max(.001,m[4]-m[3]);
@@ -355,7 +355,7 @@ const mel = (() => {
   graph.setAttribute('viewBox','0 0 '+width+' '+Hg);
   graph.dataset.measures=start+'–'+end;
   let s='';
-  for(const p of (isMobile?[46,58,63,67,70,75,78]:[46,51,58,63,66,67,70,75,78])){
+  for(const p of (isMobile?[46,58,63,67,70,75,78]:[46,51,58,63,67,70,75,78])){
    s+='<path d="M'+xpad+','+Y(p)+'H'+(width-14)+'" stroke="'+(p===63?'#546f8e':'#25384f')+'"/>';
    s+='<text x="'+(xpad-4)+'" y="'+(Y(p)+3)+'" text-anchor="end" fill="#b9c7d9" font-size="10">'+note(p)+'</text>';
   }
